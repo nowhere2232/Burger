@@ -8,6 +8,7 @@ public class Shop : MonoBehaviour
     [Header("UI")]
     [SerializeField] private TMP_Text _consoleText;
     [SerializeField] private TMP_Text _totalText;
+    [SerializeField] private TMP_Text[] _nameTexts;
     [SerializeField] private TMP_Text[] _priceTexts;
 
     [Serializable] public class ShopItem
@@ -28,16 +29,17 @@ public class Shop : MonoBehaviour
 
     private void Start()
     {
-        _refreshPriceTexts();
-        _updateTotal();
+        RefreshNameTexts();
+        RefreshPriceTexts();
+        UpdateTotal();
     }
 
     public bool TryAddToCart(ShopItem item)
     {
         if (item == null) return false;
         _cart.Add(item);
-        _log($"Куплено: {item.Name} за {item.Price}");
-        _updateTotal();
+        Log($"Куплено: {item.Name} за {item.Price}");
+        UpdateTotal();
         return true;
     }
 
@@ -46,9 +48,9 @@ public class Shop : MonoBehaviour
         foreach (var item in _allItems)
             item.Price *= 2;
 
-        _log("--- Наступил следующий день, цены выросли вдвое ---");
-        _refreshPriceTexts();
-        _updateTotal();
+        Log("--- Наступил следующий день, цены выросли вдвое ---");
+        RefreshPriceTexts();
+        UpdateTotal();
         PrintCart();
     }
 
@@ -57,10 +59,10 @@ public class Shop : MonoBehaviour
         int sum = 0;
         foreach (var item in _cart)
         {
-            _log($"{item.Name}: {item.Price}");
+            Log($"{item.Name}: {item.Price}");
             sum += item.Price;
         }
-        _log($"Итого: {sum}");
+        Log($"Итого: {sum}");
         return sum;
     }
 
@@ -76,7 +78,17 @@ public class Shop : MonoBehaviour
     public void BuyCheese() => TryAddToCart(_allItems[2]);
     public void BuyApple() => TryAddToCart(_allItems[3]);
 
-    private void _refreshPriceTexts()
+    private void RefreshNameTexts()
+    {
+        if (_nameTexts == null) return;
+        for (int i = 0; i < _allItems.Count && i < _nameTexts.Length; i++)
+        {
+            if (_nameTexts[i] != null)
+                _nameTexts[i].text = _allItems[i].Name;
+        }
+    }
+
+    private void RefreshPriceTexts()
     {
         if (_priceTexts == null) return;
         for (int i = 0; i < _allItems.Count && i < _priceTexts.Length; i++)
@@ -86,7 +98,7 @@ public class Shop : MonoBehaviour
         }
     }
 
-    private void _updateTotal()
+    private void UpdateTotal()
     {
         int total;
         int count = GetCartStats(out total);
@@ -94,7 +106,7 @@ public class Shop : MonoBehaviour
             _totalText.text = $"В корзине: {count} шт., на {total} руб.";
     }
 
-    private void _log(string message)
+    private void Log(string message)
     {
         if (_consoleText != null)
             _consoleText.text += message + "\n";
