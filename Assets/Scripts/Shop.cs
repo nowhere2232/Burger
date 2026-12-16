@@ -10,21 +10,23 @@ public class Shop : MonoBehaviour
     [SerializeField] private TMP_Text _totalText;
     [SerializeField] private TMP_Text[] _nameTexts;
     [SerializeField] private TMP_Text[] _priceTexts;
+    [SerializeField] private TMP_Text[] _valueTexts;
 
     [Serializable] public class ShopItem
     {
         public string Name;
         public int Price;
+        public string Value;
     }
 
     private readonly List<ShopItem> _cart = new List<ShopItem>();
 
     private readonly List<ShopItem> _allItems = new List<ShopItem>
     {
-        new ShopItem { Name = "Хлеб",   Price = 40 },
-        new ShopItem { Name = "Молоко", Price = 80 },
-        new ShopItem { Name = "Сыр",    Price = 150 },
-        new ShopItem { Name = "Яблоко", Price = 30 },
+        new ShopItem { Name = "Хлеб",   Price = 40, Value = "руб." },
+        new ShopItem { Name = "Молоко", Price = 80, Value = "руб." },
+        new ShopItem { Name = "Сыр",    Price = 150, Value = "руб." },
+        new ShopItem { Name = "Яблоко", Price = 30, Value = "руб." },
     };
 
     private void Start()
@@ -62,7 +64,7 @@ public class Shop : MonoBehaviour
             Log($"{item.Name}: {item.Price}");
             sum += item.Price;
         }
-        Log($"Итого: {sum}");
+        Log($"Итого: {sum} руб.");
         return sum;
     }
 
