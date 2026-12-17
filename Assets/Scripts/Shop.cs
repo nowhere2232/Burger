@@ -10,7 +10,6 @@ public class Shop : MonoBehaviour
     [SerializeField] private TMP_Text _totalText;
     [SerializeField] private TMP_Text[] _nameTexts;
     [SerializeField] private TMP_Text[] _priceTexts;
-    [SerializeField] private TMP_Text[] _valueTexts;
 
     [Serializable] public class ShopItem
     {
@@ -23,11 +22,23 @@ public class Shop : MonoBehaviour
 
     private readonly List<ShopItem> _allItems = new List<ShopItem>
     {
-        new ShopItem { Name = "Хлеб",   Price = 40, Value = "руб." },
-        new ShopItem { Name = "Молоко", Price = 80, Value = "руб." },
-        new ShopItem { Name = "Сыр",    Price = 150, Value = "руб." },
-        new ShopItem { Name = "Яблоко", Price = 30, Value = "руб." },
+        new ShopItem { Name = "Хлеб",   Price = 40 },
+        new ShopItem { Name = "Молоко", Price = 80 },
+        new ShopItem { Name = "Сыр",    Price = 150 },
+        new ShopItem { Name = "Яблоко", Price = 30 },
     };
+
+    private const int MaxLogLines = 5;
+    private readonly List<string> _logLines = new List<string>();
+
+    private void Log(string message)
+    {
+        _logLines.Add(message);
+        while (_logLines.Count > MaxLogLines)
+            _logLines.RemoveAt(0);
+
+        _consoleText.text = string.Join("\n", _logLines);
+    }
 
     private void Start()
     {
@@ -96,7 +107,7 @@ public class Shop : MonoBehaviour
         for (int i = 0; i < _allItems.Count && i < _priceTexts.Length; i++)
         {
             if (_priceTexts[i] != null)
-                _priceTexts[i].text = _allItems[i].Price.ToString();
+                _priceTexts[i].text = $"{_allItems[i].Price} руб.";
         }
     }
 
@@ -106,13 +117,5 @@ public class Shop : MonoBehaviour
         int count = GetCartStats(out total);
         if (_totalText != null)
             _totalText.text = $"В корзине: {count} шт., на {total} руб.";
-    }
-
-    private void Log(string message)
-    {
-        if (_consoleText != null)
-            _consoleText.text += message + "\n";
-        else
-            print(message);
     }
 }
