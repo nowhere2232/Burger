@@ -5506,7 +5506,6 @@ GameObject:
   - component: {fileID: 1657320866}
   - component: {fileID: 1657320869}
   - component: {fileID: 1657320868}
-  - component: {fileID: 1657320870}
   m_Layer: 0
   m_Name: GameManager :3
   m_TagString: Untagged
@@ -5585,22 +5584,6 @@ MonoBehaviour:
   - {fileID: 1283300923}
   - {fileID: 336030919}
   - {fileID: 1521532973}
---- !u!114 &1657320870
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1657320865}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 930a59c69cab4cf41a4ff061afe5d3f3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Logs
-  _logPanel: {fileID: 0}
-  _content: {fileID: 0}
-  _logEntryPrefab: {fileID: 0}
-  _maxEntries: 5
 --- !u!1 &1661337994
 GameObject:
   m_ObjectHideFlags: 0
